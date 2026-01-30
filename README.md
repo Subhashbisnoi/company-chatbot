@@ -1,4 +1,4 @@
-# Enterprise Multi-Tenant AI Platform
+# CogniScale: The Enterprise AI Ecosystem
 
 _A cloud-native Conversational AI solution demonstrating end-to-end expertise in NLP, system architecture, and product delivery._
 
