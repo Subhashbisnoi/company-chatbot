@@ -1,0 +1,245 @@
+.message {
+  display: flex;
+  gap: var(--spacing-md);
+  animation: fadeIn 0.3s ease;
+  width: 100%;
+}
+
+/* Streaming cursor animation */
+.streaming-cursor {
+  display: inline-block;
+  color: var(--accent-primary);
+  animation: blink 0.7s infinite;
+  margin-left: 2px;
+  font-weight: bold;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.message-text.streaming {
+  min-height: 1.5em;
+}
+
+.message.user {
+  flex-direction: row-reverse;
+}
+
+.message-avatar {
+  flex-shrink: 0;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+
+.user-avatar {
+  background: var(--brand-navy);
+  color: white;
+}
+
+.assistant-avatar {
+  background: var(--brand-teal-light);
+  border: 1px solid var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.message-content {
+  max-width: 80%;
+  min-width: 200px;
+  display: flex;
+  flex-direction: column;
+}
+
+.message.user .message-content {
+  align-items: flex-end;
+}
+
+.message-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-xs);
+}
+
+.message.user .message-header {
+  flex-direction: row-reverse;
+}
+
+.message-sender {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.message-time {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.message-text {
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  line-height: 1.7;
+  font-size: 0.9375rem;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  box-shadow: var(--shadow-sm);
+}
+
+.message.user .message-text {
+  background: var(--user-message-bg);
+  color: white;
+  border-bottom-right-radius: var(--spacing-xs);
+}
+
+.message.assistant .message-text {
+  background: var(--assistant-message-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-bottom-left-radius: var(--spacing-xs);
+}
+
+.message.error .message-text {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #dc2626;
+}
+
+/* Markdown Styles */
+.message-text .md-strong {
+  font-weight: 600;
+  color: var(--accent-primary);
+}
+
+.message.user .message-text .md-strong {
+  color: white;
+}
+
+.message-text .md-em {
+  font-style: italic;
+  opacity: 0.9;
+}
+
+.message-text .md-code-inline {
+  background: rgba(0, 0, 0, 0.08);
+  padding: 0.125em 0.4em;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+}
+
+.message.user .message-text .md-code-inline {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.message-text .md-code-block {
+  background: #1e293b;
+  color: #e2e8f0;
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  margin: var(--spacing-sm) 0;
+}
+
+.message-text .md-code-block code {
+  background: none;
+  padding: 0;
+}
+
+.message-text .md-list {
+  margin: var(--spacing-sm) 0;
+  padding-left: var(--spacing-lg);
+}
+
+.message-text .md-list-ordered {
+  list-style-type: decimal;
+}
+
+.message-text .md-list-item {
+  margin-bottom: var(--spacing-xs);
+}
+
+.message-text .md-list-item::marker {
+  color: var(--accent-primary);
+}
+
+.message-text .md-heading {
+  font-weight: 600;
+  color: var(--brand-navy);
+  margin: var(--spacing-md) 0 var(--spacing-sm) 0;
+}
+
+.message-text .md-link {
+  color: var(--accent-primary);
+  text-decoration: underline;
+  text-decoration-style: dotted;
+}
+
+.message-text .md-link:hover {
+  text-decoration-style: solid;
+}
+
+.message-text .md-blockquote {
+  border-left: 3px solid var(--accent-primary);
+  padding-left: var(--spacing-md);
+  margin: var(--spacing-sm) 0;
+  font-style: italic;
+  color: var(--text-secondary);
+}
+
+.message-text p {
+  margin-bottom: var(--spacing-sm);
+}
+
+.message-text p:last-child {
+  margin-bottom: 0;
+}
+
+/* Typing animation for new messages */
+@keyframes typeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.message.fade-in {
+  animation: typeIn 0.4s ease-out;
+}
+
+.relevance-badge {
+  margin-top: var(--spacing-sm);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-sm);
+  display: inline-block;
+}
+
+@media (max-width: 768px) {
+  .message-content {
+    max-width: 90%;
+  }
+  
+  .avatar {
+    width: 32px;
+    height: 32px;
+    font-size: 1rem;
+  }
+}

@@ -1,0 +1,29 @@
+.chat-window {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--spacing-xl) var(--spacing-lg);
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+}
+
+.messages-container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  flex: 1;
+}
+
+.messages-container::before {
+  content: '';
+  flex: 1;
+}
+
+@media (max-width: 768px) {
+  .chat-window {
+    padding: var(--spacing-md);
+  }
+}

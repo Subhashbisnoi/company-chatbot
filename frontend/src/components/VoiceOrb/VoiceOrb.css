@@ -1,0 +1,300 @@
+.voice-orb-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-xl);
+}
+
+.voice-orb {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+}
+
+.voice-orb:hover:not(.disabled) {
+  transform: scale(1.05);
+}
+
+.voice-orb.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* GIF animation container for speaking state */
+.orb-gif-container {
+  width: 200px;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.orb-gif {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.voice-orb:hover:not(.disabled) {
+  transform: scale(1.05);
+}
+
+.voice-orb.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Outer glow rings - cyan themed like reference */
+.orb-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  animation: ringPulse 3s ease-in-out infinite;
+}
+
+.ring-1 {
+  width: 100%;
+  height: 100%;
+  animation-delay: 0s;
+}
+
+.ring-2 {
+  width: 85%;
+  height: 85%;
+  animation-delay: 0.5s;
+}
+
+.ring-3 {
+  width: 70%;
+  height: 70%;
+  animation-delay: 1s;
+}
+
+/* Core orb - cyan/teal/purple gradient like reference image */
+.orb-core {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 30% 30%,
+    rgba(56, 189, 248, 0.6) 0%,
+    rgba(20, 184, 166, 0.5) 25%,
+    rgba(99, 102, 241, 0.4) 50%,
+    rgba(139, 92, 246, 0.3) 75%,
+    rgba(56, 189, 248, 0.2) 100%
+  );
+  box-shadow: 
+    0 0 40px rgba(56, 189, 248, 0.5),
+    0 0 80px rgba(20, 184, 166, 0.4),
+    0 0 120px rgba(99, 102, 241, 0.3),
+    inset 0 0 40px rgba(56, 189, 248, 0.3),
+    inset 0 0 80px rgba(255, 255, 255, 0.1);
+  animation: coreGlow 4s ease-in-out infinite;
+}
+
+.orb-inner {
+  position: absolute;
+  top: 10%;
+  left: 10%;
+  width: 80%;
+  height: 80%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 35% 35%,
+    rgba(255, 255, 255, 0.4) 0%,
+    rgba(56, 189, 248, 0.3) 30%,
+    rgba(139, 92, 246, 0.2) 60%,
+    transparent 80%
+  );
+}
+
+.orb-highlight {
+  position: absolute;
+  top: 15%;
+  left: 25%;
+  width: 25%;
+  height: 25%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.7) 0%,
+    rgba(255, 255, 255, 0.3) 40%,
+    transparent 70%
+  );
+  filter: blur(4px);
+}
+
+/* Secondary highlight for depth */
+.orb-core::after {
+  content: '';
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  width: 40%;
+  height: 40%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(139, 92, 246, 0.3) 0%,
+    transparent 70%
+  );
+  filter: blur(8px);
+}
+
+/* Listening state - green glow */
+.voice-orb.listening .orb-core {
+  animation: listeningPulse 1s ease-in-out infinite;
+  box-shadow: 
+    0 0 60px rgba(34, 197, 94, 0.6),
+    0 0 100px rgba(34, 197, 94, 0.4),
+    0 0 140px rgba(34, 197, 94, 0.2),
+    inset 0 0 40px rgba(34, 197, 94, 0.3);
+}
+
+.voice-orb.listening .orb-ring {
+  border-color: rgba(34, 197, 94, 0.5);
+}
+
+/* Speaking state - cyan/purple like reference */
+.voice-orb.speaking .orb-core {
+  animation: speakingPulse 0.5s ease-in-out infinite;
+  box-shadow: 
+    0 0 60px rgba(56, 189, 248, 0.6),
+    0 0 100px rgba(139, 92, 246, 0.4),
+    0 0 140px rgba(20, 184, 166, 0.3),
+    inset 0 0 40px rgba(56, 189, 248, 0.4);
+}
+
+.voice-orb.speaking .orb-ring {
+  border-color: rgba(139, 92, 246, 0.5);
+}
+
+/* Pulse waves */
+.pulse-wave {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid rgba(56, 189, 248, 0.5);
+  animation: pulseWave 2s ease-out infinite;
+}
+
+.wave-1 {
+  width: 100%;
+  height: 100%;
+  animation-delay: 0s;
+}
+
+.wave-2 {
+  width: 100%;
+  height: 100%;
+  animation-delay: 0.5s;
+}
+
+.wave-3 {
+  width: 100%;
+  height: 100%;
+  animation-delay: 1s;
+}
+
+.voice-orb.listening .pulse-wave {
+  border-color: rgba(34, 197, 94, 0.5);
+}
+
+.voice-orb.speaking .pulse-wave {
+  border-color: rgba(139, 92, 246, 0.5);
+}
+
+/* Status text */
+.orb-status {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 500;
+}
+
+.status-listening {
+  color: #22c55e;
+  animation: textPulse 1s ease-in-out infinite;
+}
+
+.status-speaking {
+  color: #8b5cf6;
+  animation: textPulse 0.5s ease-in-out infinite;
+}
+
+.status-idle {
+  color: var(--text-muted);
+}
+
+/* Animations */
+@keyframes ringPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.7;
+  }
+}
+
+@keyframes coreGlow {
+  0%, 100% {
+    transform: scale(1);
+    filter: brightness(1) saturate(1);
+  }
+  50% {
+    transform: scale(1.03);
+    filter: brightness(1.15) saturate(1.1);
+  }
+}
+
+@keyframes listeningPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes speakingPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes pulseWave {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+@keyframes textPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}

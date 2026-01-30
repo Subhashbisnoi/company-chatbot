@@ -1,0 +1,40 @@
+# LangGraph & LangChain
+langgraph>=0.2.0
+langchain>=0.3.0
+langchain-openai>=0.2.0
+langchain-community>=0.3.0
+
+# Vector Store
+faiss-cpu>=1.7.4
+
+# Document Processing
+python-docx>=1.1.0
+
+# API Framework
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
+
+# Database
+sqlalchemy>=2.0.0
+aiosqlite>=0.20.0
+greenlet>=3.0.0
+
+# Utilities
+python-dotenv>=1.0.0
+uuid6>=2024.1.12
+
+# CORS
+python-multipart>=0.0.9
+
+# Voice (ElevenLabs TTS + OpenAI Whisper STT)
+httpx>=0.25.0
+openai>=1.0.0
+
+# Advanced RAG (Hybrid Search + Re-ranking)
+rank-bm25>=0.2.2
+sentence-transformers>=2.2.0
+
+# Export (PDF generation)
+reportlab>=4.0.0
